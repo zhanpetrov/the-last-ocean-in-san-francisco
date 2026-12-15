@@ -1,7 +1,7 @@
 import os
 import subprocess
 
-OUT_DIR = "/Volumes/Expansion 1/Antigravity /last-ocean-san-francisco/overlays"
+OUT_DIR = os.path.dirname(os.path.abspath(__file__))
 CHROME_BIN = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 os.makedirs(OUT_DIR, exist_ok=True)
 

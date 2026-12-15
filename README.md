@@ -16,7 +16,7 @@ A complete 10-minute (`10:00.000`) experimental cinema package, original electro
 Music created with Google Flow Music under the creative direction of the filmmakers.  
 Visual development created with Google Flow.
 
-**Source Document:** [The_Last_Ocean_in_San_Francisco_Antigravity_Master_Prompt.md](https://docs.google.com/document/d/1_ou2lM_AtMayW8TNCy0Toe_EEIJUwJVj/edit)
+**Source Document (Public Viewer):** [The_Last_Ocean_in_San_Francisco_Antigravity_Master_Prompt.md](https://docs.google.com/document/d/1_ou2lM_AtMayW8TNCy0Toe_EEIJUwJVj/edit?usp=sharing)
 
 ---
 
@@ -28,7 +28,7 @@ Visual development created with Google Flow.
   - [Livestream HUD Overlay (`livestream-overlay/`)](livestream-overlay/) — supports `?transparent=1` for OBS/NLE compositing
   - [360° Equirectangular Viewer (`viewer-prototype/`)](viewer-prototype/) — interactive 2:1 WebGL panoramic player
 - **Original 10-Minute Score (MP3 in repo):** [`assets/audio/the-last-ocean-original-theme.mp3`](assets/audio/the-last-ocean-original-theme.mp3)
-- **Local Masters (generated locally, ignored in git due to file size):**
+- **Render Outputs (ignored in git due to file size):**
   - `exports/THE_LAST_OCEAN_IN_SAN_FRANCISCO_Original_Theme_10min_Master.wav` (48 kHz / 24-bit stereo WAV)
   - `exports/THE_LAST_OCEAN_IN_SAN_FRANCISCO_Original_Theme_10min_Master.mp3` (192 kbps stereo MP3)
   - `exports/THE_LAST_OCEAN_IN_SAN_FRANCISCO_Original_Theme_YouTube_Master_1080p.mp4` (1920×1080 H.264)
@@ -75,16 +75,12 @@ Visual development created with Google Flow.
 
 ---
 
-## Running Locally
+## Static Preview
 
-```bash
-python3 -m http.server 8787
-```
-
-Open:
-- Website: `http://127.0.0.1:8787/`
-- Livestream Overlay (transparent compositing): `http://127.0.0.1:8787/livestream-overlay/?transparent=1`
-- 360° Equirectangular Viewer: `http://127.0.0.1:8787/viewer-prototype/`
+Serve the repository root with any static HTTP server (`python3 -m http.server`) and open:
+- Website root: `/`
+- Livestream Overlay (transparent compositing): `/livestream-overlay/?transparent=1`
+- 360° Equirectangular Viewer: `/viewer-prototype/`
 
 ---
 

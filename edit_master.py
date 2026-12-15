@@ -1,7 +1,7 @@
 import os
 import subprocess
 
-BASE = "/Volumes/Expansion 1/Antigravity /last-ocean-san-francisco"
+BASE = os.path.dirname(os.path.abspath(__file__))
 RAW_V = os.path.join(BASE, "video/flow_raw")
 OV = os.path.join(BASE, "overlays")
 TMP = os.path.join(BASE, "qa_frames/tmp_movs")
