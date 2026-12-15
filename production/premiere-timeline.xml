@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xmeml>
+<xmeml version="4">
+  <sequence id="THE_LAST_OCEAN_IN_SAN_FRANCISCO_10MIN">
+    <name>THE LAST OCEAN IN SAN FRANCISCO (10:00 Master)</name>
+    <duration>18000</duration>
+    <rate>
+      <timebase>30</timebase>
+      <ntsc>FALSE</ntsc>
+    </rate>
+    <media>
+      <video>
+        <format>
+          <samplecharacteristics>
+            <width>1920</width>
+            <height>1080</height>
+            <pixelaspectratio>square</pixelaspectratio>
+          </samplecharacteristics>
+        </format>
+        <track>
+          <clipitem id="M1_Paradise">
+            <name>01_Paradise_00-00_01-30</name>
+            <duration>2700</duration>
+            <start>0</start>
+            <end>2700</end>
+            <in>0</in>
+            <out>2700</out>
+          </clipitem>
+          <clipitem id="M2_Other_Aquarium">
+            <name>02_The_Other_Aquarium_01-30_03-00</name>
+            <duration>2700</duration>
+            <start>2700</start>
+            <end>5400</end>
+            <in>0</in>
+            <out>2700</out>
+          </clipitem>
+          <clipitem id="M3_Two_Warnings">
+            <name>03_Two_Warnings_03-00_04-30</name>
+            <duration>2700</duration>
+            <start>5400</start>
+            <end>8100</end>
+            <in>0</in>
+            <out>2700</out>
+          </clipitem>
+          <clipitem id="M4_Failure">
+            <name>04_Failure_04-30_06-30</name>
+            <duration>3600</duration>
+            <start>8100</start>
+            <end>11700</end>
+            <in>0</in>
+            <out>3600</out>
+          </clipitem>
+          <clipitem id="M5_Content">
+            <name>05_Content_06-30_08-00</name>
+            <duration>2700</duration>
+            <start>11700</start>
+            <end>14400</end>
+            <in>0</in>
+            <out>2700</out>
+          </clipitem>
+          <clipitem id="M6_Rescue">
+            <name>06_Rescue_08-00_09-15</name>
+            <duration>2250</duration>
+            <start>14400</start>
+            <end>16650</end>
+            <in>0</in>
+            <out>2250</out>
+          </clipitem>
+          <clipitem id="M7_Last_Ocean">
+            <name>07_The_Last_Ocean_09-15_10-00</name>
+            <duration>1350</duration>
+            <start>16650</start>
+            <end>18000</end>
+            <in>0</in>
+            <out>1350</out>
+          </clipitem>
+        </track>
+      </video>
+      <audio>
+        <track>
+          <clipitem id="Audio_10min_Master">
+            <name>THE_LAST_OCEAN_IN_SAN_FRANCISCO_Original_Theme_10min_Master.wav</name>
+            <duration>18000</duration>
+            <start>0</start>
+            <end>18000</end>
+            <in>0</in>
+            <out>18000</out>
+          </clipitem>
+        </track>
+      </audio>
+    </media>
+  </sequence>
+</xmeml>

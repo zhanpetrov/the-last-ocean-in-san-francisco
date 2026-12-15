@@ -1,0 +1,11 @@
+# Large binaries & intermediate renders excluded from GitHub (kept locally)
+exports/*.wav
+exports/*.mov
+exports/*.mp4
+audio/flow_music_raw/
+video/flow_raw/
+qa_frames/
+overlays/*.html
+overlays/*.png
+.DS_Store
+__pycache__/

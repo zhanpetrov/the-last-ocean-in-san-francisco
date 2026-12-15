@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>THE LAST OCEAN IN SAN FRANCISCO — 10-Minute 360° Film, Score &amp; Archive</title>
+  <meta name="description" content="We learned how to preserve an artificial ocean, but not how to preserve our own society. A 10-minute 360° experimental film, original Google Flow Music theme, research archive, and interactive prototypes." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="bubbles-canvas" aria-hidden="true"></canvas>
+  <div class="refraction-sheen" aria-hidden="true"></div>
+
+  <!-- Sticky Livestream HUD Header -->
+  <header class="top-hud">
+    <div class="hud-brand">
+      <span class="live-badge">LIVE</span>
+      <span>THE LAST OCEAN IN SAN FRANCISCO</span>
+    </div>
+    <nav class="hud-nav" aria-label="Primary Navigation">
+      <a href="#story">Story</a>
+      <a href="#music">Music (10:00)</a>
+      <a href="#film">Video &amp; Gallery</a>
+      <a href="#research">Research</a>
+      <a href="#prototypes">360° &amp; HUD</a>
+      <a href="#materials">Downloads</a>
+      <a href="#credits">Credits</a>
+    </nav>
+    <div id="hud-viewers" class="hud-counter">VIEWERS: 4,892,104</div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="eyebrow">10:00.000 EXPERIMENTAL 360° CINEMA &amp; ORIGINAL SCORE</div>
+      <h1>THE LAST OCEAN IN SAN FRANCISCO</h1>
+      <blockquote class="logline">
+        We learned how to preserve an artificial ocean, but not how to preserve our own society.
+      </blockquote>
+      <div class="hero-meta">
+        <span class="meta-pill">Runtime: 10:00 (18,000 frames @ 30fps)</span>
+        <span class="meta-pill">Formats: 2:1 360° &amp; 16:9 Director Master</span>
+        <span class="meta-pill">Audio: 48 kHz / 24-bit WAV + 192 kbps MP3</span>
+        <span class="meta-pill red">Zero Animal Harm · Synthetic Simulation</span>
+      </div>
+
+      <div class="audio-dock">
+        <div class="audio-dock-head">
+          <div>
+            <strong style="font-size:16px;color:#fff;">Original Theme — 10:00 Master (Google Flow Music)</strong>
+            <div style="font-size:13px;color:var(--muted);">Underwater drone · aquarium pump rhythm · 04:30 3s silence · sub-bass hypoxia · no ocean waves</div>
+          </div>
+          <a class="btn" href="assets/audio/the-last-ocean-original-theme.mp3" download>Download MP3 (14.4 MB)</a>
+        </div>
+        <audio controls preload="metadata" src="assets/audio/the-last-ocean-original-theme.mp3">
+          Your browser does not support HTML5 audio.
+        </audio>
+      </div>
+
+      <div class="cta-row">
+        <a class="btn primary" href="viewer-prototype/">Launch 360° Viewer Prototype</a>
+        <a class="btn" href="livestream-overlay/">Launch Livestream HUD Overlay</a>
+        <a class="btn alert" href="#animal-safety">Animal Safety Protocol</a>
+        <a class="btn" href="https://docs.google.com/document/d/1_ou2lM_AtMayW8TNCy0Toe_EEIJUwJVj/edit" target="_blank" rel="noopener">Source Master Prompt Doc ↗</a>
+      </div>
+    </section>
+
+    <!-- Film Concept & Characters -->
+    <section id="story">
+      <h2>Concept &amp; Characters</h2>
+      <p class="sec-lead">
+        A 360-degree camera livestreams an aquarium 24/7—a serene miniature model of San Francisco dependent on an unseen life-support system. When the filter appears to fail and millions tune in, the caretaker rushes to save the tank and steps over a collapsed human being outside. Zero dialogue; meaning emerges strictly through optics, sound, reflections, and viewer counts.
+      </p>
+
+      <div class="grid-3">
+        <article class="card">
+          <h3>1. The Caretaker</h3>
+          <p>Quiet, careful, and compassionate toward the fish, yet emotionally disconnected from humans on the street. Zero monologue. Steps over a collapsed person out of tunnel-vision urgency—there is “no time.”</p>
+        </article>
+        <article class="card">
+          <h3>2. The Large Fish</h3>
+          <p>Territorial and visually dominant inside the water column—suggesting power and hierarchy without collapsing into heavy-handed allegory.</p>
+        </article>
+        <article class="card">
+          <h3>3. The Small Silver School</h3>
+          <p>Moves like a single collective organism—embodying conformity, sudden panic, and synchronized survival instincts.</p>
+        </article>
+        <article class="card green">
+          <h3>4. The Solitary Fish</h3>
+          <p>Frequently separated from the school, drifting close to the spherical lens at 01:08—the emotional anchor trapped between the glass and swarming reflections.</p>
+        </article>
+        <article class="card crimson">
+          <h3>5. The Collapsed Person</h3>
+          <p>Lies on a rain-slicked San Francisco sidewalk, briefly lifting one hand toward the caretaker at 03:38 before paramedics quietly cover them with a white sheet behind the glass at 08:55.</p>
+        </article>
+        <article class="card">
+          <h3>6. San Francisco &amp; 7. The Audience</h3>
+          <p>San Francisco speaks through driverless robotaxis, empty lit offices, luxury dining, and neon sidewalks; the invisible Livestream Audience exists only as climbing numbers, hearts, donations, and chat.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Complete 10-Minute Structure -->
+    <section id="timeline">
+      <h2>Exact 10-Minute Narrative &amp; Musical Timeline</h2>
+      <p class="sec-lead">Structured as one unbroken 10:00 single-shot illusion with hidden transitions in dark coats, turbulence, and glass reflections.</p>
+      <div class="timeline">
+        <div class="movement">
+          <div class="tc">00:00 – 01:30</div>
+          <div>
+            <h3>I. Paradise</h3>
+            <p>8 seconds of blackness with a cold 58 Hz aquarium filter hum before calm underwater life emerges. Water pulses blur into human breathing. Viewers: <strong>143</strong> (<em>“This is better than therapy.”</em>). The solitary fish locks eyes with the lens.</p>
+          </div>
+        </div>
+        <div class="movement">
+          <div class="tc">01:30 – 03:00</div>
+          <div>
+            <h3>II. The Other Aquarium</h3>
+            <p>Looking outward through curved acrylic, pedestrians appear warped as specimens in a larger tank. A dark coat sweeps across the lens (hidden transition) onto nocturnal San Francisco: robotaxis, empty offices, luxury windows, neon, trash, and a collapsed person.</p>
+          </div>
+        </div>
+        <div class="movement">
+          <div class="tc">03:00 – 04:30</div>
+          <div>
+            <h3>III. Two Warnings</h3>
+            <p>Dual phone alerts fire simultaneously: <strong style="color:var(--red)">AQUARIUM ALERT: Oxygen level critical.</strong> and <strong style="color:var(--green)">STREAM UPDATE: 1,000,000 viewers.</strong> The collapsed person reaches out; the caretaker steps over them and sprints back.</p>
+          </div>
+        </div>
+        <div class="movement silence">
+          <div class="tc">04:30 – 06:30</div>
+          <div>
+            <h3>IV. Failure (04:30–04:33: Exact 3s Dead Silence)</h3>
+            <p>The camera re-enters the tank. Filter stops—<strong>3.0 full seconds of absolute silence</strong>—before a 38 Hz sub-bass pulse swells. Teal shifts to emergency crimson, bubbles disappear (simulated without animal harm), and viewers surge <strong>1M → 1.8M → 3.4M</strong>.</p>
+          </div>
+        </div>
+        <div class="movement">
+          <div class="tc">06:30 – 08:00</div>
+          <div>
+            <h3>V. Content</h3>
+            <p>Distress turns into monetized spectacle ($184,210 donated, 4.12M watching). Six reflection-visions bleed across the wet glass (dating app, child + AI, wealthy dinner, solitary elder, overdose by robotaxi, empty server-lit office) amid full sonic overload.</p>
+          </div>
+        </div>
+        <div class="movement">
+          <div class="tc">08:00 – 09:15</div>
+          <div>
+            <h3>VI. Rescue</h3>
+            <p>The caretaker throws the emergency valve. Bubbles erupt violently; chat celebrates (<em>“HERO! Humanity restored.”</em>) as donations pass $489,320. The caretaker smiles—never noticing paramedics pull a white sheet over the human outside the glass.</p>
+          </div>
+        </div>
+        <div class="movement">
+          <div class="tc">09:15 – 10:00</div>
+          <div>
+            <h3>VII. The Last Ocean</h3>
+            <p>A continuous 180° roll inverts the horizon. The real Pacific Ocean reflects across the glass—with <strong>zero wave sounds</strong>, only the mechanical filter. Hard cut to black at 09:46: <strong>THE LAST OCEAN IN SAN FRANCISCO IS STILL ONLINE.</strong></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Director's Treatment & Music A/B Analysis -->
+    <section id="music">
+      <h2>Director’s Treatment &amp; Music Architecture</h2>
+      <p class="sec-lead">
+        All 10 source tracks were generated strictly instrumental in <strong>Google Flow Music</strong> (no vocals, no conventional melody, no sentimental piano, no heroic resolution), acoustically benchmarked, and mastered to exact <code>600.000s</code> 24-bit WAV (`-13.9 dB` mean, `-0.8 dB` peak, verified `3.05s` dead silence at `04:30`).
+      </p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Acoustic A/B Selection Log</h3>
+          <ul>
+            <li><strong>Movement I (M1A vs M1B):</strong> Selected <em>Submerged Glass</em> (<code>M1A</code>, 176.85s, 12.05% >1.5kHz refraction shimmer, natural -26.4 → -14.0 dB emergence) over <em>Abyssal Hum</em> (<code>M1B</code>, early decay).</li>
+            <li><strong>Movement IV (M4A vs M4B):</strong> Selected <em>Abyssal Asphyxia</em> (<code>M4A</code>, 204.39s, 74.8% sub-80Hz pressure, continuous -18.0 → -13.9 dB escalation) over <em>Abyssal Terror</em> (<code>M4B</code>).</li>
+            <li><strong>Movement V (M5A vs M5B):</strong> Selected <em>Static Surge</em> (<code>M5A</code>, 208.81s, 22.16% >1.5kHz server-fan &amp; alarm clarity) over <em>Suffocating Digital Spectacle</em> (<code>M5B</code>).</li>
+            <li><strong>Movements II, III, VI, VII:</strong> <em>Submerged Neon</em>, <em>Pitch Drift</em>, <em>Hollow Void</em>, and <em>Filter Hum</em> mastered with seamless 3–4s crossfades and pure 58 Hz / 38 Hz physical beds.</li>
+          </ul>
+          <div class="cta-row">
+            <a class="btn" href="music/generation-log.md">Read Acoustic Log</a>
+            <a class="btn" href="music/prompts.md">View Flow Music Prompts</a>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Director’s Optical &amp; Sonic Principles</h3>
+          <ul>
+            <li><strong>Optical Containment:</strong> Every frame lives behind acrylic, phone glass, LiDAR glass, or dark water caustics.</li>
+            <li><strong>Systemic Tragedy, Not Villainy:</strong> Stepping over the Collapsed Person reads as panicked triage—the human tragedy of caring more for monitored infrastructure than unmonitored neighbors.</li>
+            <li><strong>Acoustic Refusal:</strong> Even when the Pacific Ocean reflects on the aquarium glass at 09:30, zero natural ocean waves are allowed—only the mechanical filtration hum remains.</li>
+          </ul>
+          <div class="cta-row">
+            <a class="btn" href="production/director-treatment.md">Full Director’s Treatment</a>
+            <a class="btn" href="production/sound-map.md">Second-by-Second Sound Map</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Music Video & 12-Still Gallery -->
+    <section id="film">
+      <h2>16:9 Music Video &amp; Visual Gallery</h2>
+      <p class="sec-lead">
+        Visual development generated via <strong>Google Flow</strong> (16 modular 16:9 scenes, zero animal distress), edited to the exact <code>10:00.000</code> master with synchronized HUD alerts, crimson failure grading, optical glass reflections, and 180° horizon inversion.
+      </p>
+
+      <div class="card crimson" style="margin-bottom:28px;">
+        <div class="tag fiction">YOUTUBE UNLISTED UPLOAD STATUS</div>
+        <h3>Master Exported Locally — YouTube Studio Browser Upload Blocked by Sandbox</h3>
+        <p style="margin-bottom:12px;">
+          Both 10-minute video masters—<code>THE_LAST_OCEAN_IN_SAN_FRANCISCO_Original_Theme_YouTube_Master_1080p.mp4</code> (604 MB H.264/AAC) and <code>THE_LAST_OCEAN_IN_SAN_FRANCISCO_Original_Theme_Archival_ProRes422.mov</code> (9.5 GB ProRes 422 / 24-bit PCM)—were rendered and verified locally. During automated upload to YouTube Studio (<code>Zhan_Petrov</code>), Chrome DevTools MCP rejected local file attachment (<code>Access denied: path is not within any of the configured workspace roots</code>). No bypass was attempted and no fake URL is claimed.
+        </p>
+        <div class="cta-row">
+          <a class="btn" href="release/youtube-upload-package.md">YouTube Title, Description &amp; Metadata Package</a>
+          <a class="btn" href="assets/audio/the-last-ocean-original-theme.mp3" download>Download Full 10:00 Score MP3</a>
+        </div>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="still-card"><img src="assets/gallery/still_01.jpg" alt="00:28 Paradise tank" loading="lazy" /><div class="still-cap">00:28 — I. Paradise: calm silver school &amp; rising bubbles</div></div>
+        <div class="still-card"><img src="assets/gallery/still_02.jpg" alt="00:52 LIVE 143 overlay" loading="lazy" /><div class="still-cap">00:52 — I. Paradise: LIVE · 143 viewers (“better than therapy”)</div></div>
+        <div class="still-card"><img src="assets/gallery/still_03.jpg" alt="01:42 Refracted pedestrians" loading="lazy" /><div class="still-cap">01:42 — II. The Other Aquarium: warped sidewalk silhouettes</div></div>
+        <div class="still-card"><img src="assets/gallery/still_04.jpg" alt="02:18 Robotaxis at night" loading="lazy" /><div class="still-cap">02:18 — II. Nocturnal SF: autonomous robotaxis &amp; empty towers</div></div>
+        <div class="still-card"><img src="assets/gallery/still_05.jpg" alt="03:15 Dual warnings" loading="lazy" /><div class="still-cap">03:15 — III. Two Warnings: Oxygen Critical &amp; 1,000,000 viewers</div></div>
+        <div class="still-card"><img src="assets/gallery/still_06.jpg" alt="04:10 Caretaker running" loading="lazy" /><div class="still-cap">04:10 — III. Caretaker sprinting back toward the teal storefront</div></div>
+        <div class="still-card"><img src="assets/gallery/still_07.jpg" alt="05:05 Filter pipes stopped" loading="lazy" /><div class="still-cap">05:05 — IV. Failure: zero-flow pressure gauge &amp; crimson shift</div></div>
+        <div class="still-card"><img src="assets/gallery/still_08.jpg" alt="06:08 Viral peak 3.4M" loading="lazy" /><div class="still-cap">06:08 — IV. Failure: 3.4M viewers watching emergency red glass</div></div>
+        <div class="still-card"><img src="assets/gallery/still_09.jpg" alt="07:15 Glass reflections 4.12M" loading="lazy" /><div class="still-cap">07:15 — V. Content: urban reflections, hearts &amp; $184,210 donated</div></div>
+        <div class="still-card"><img src="assets/gallery/still_10.jpg" alt="08:12 Violent bubbles return" loading="lazy" /><div class="still-cap">08:12 — VI. Rescue: violent surge of oxygenated bubbles</div></div>
+        <div class="still-card"><img src="assets/gallery/still_11.jpg" alt="08:55 Caretaker smiles vs ambulance" loading="lazy" /><div class="still-cap">08:55 — VI. Rescue: Caretaker smiles while ambulance flashes outside</div></div>
+        <div class="still-card"><img src="assets/gallery/still_12.jpg" alt="09:52 Still Online blackout" loading="lazy" /><div class="still-cap">09:52 — VII. Final Blackout: THE LAST OCEAN IN SAN FRANCISCO IS STILL ONLINE.</div></div>
+      </div>
+    </section>
+
+    <!-- Research Section (Documented Facts vs Interpretation vs Fiction) -->
+    <section id="research">
+      <h2>Social-Context, Optical &amp; Acoustic Research</h2>
+      <p class="sec-lead">
+        Our research archive strictly separates verifiable public records from artistic metaphor and fictional screenplay inventions.
+      </p>
+      <div class="grid-3">
+        <article class="card">
+          <span class="tag fact">DOCUMENTED FACT · 2024–2025</span>
+          <h3>San Francisco Office Vacancy</h3>
+          <p>Cushman &amp; Wakefield reported <strong>34.2%</strong> overall SF office vacancy in Q4 2024 and <strong>33.1%</strong> in Q4 2025; CBRE reported <strong>32.8%</strong> in Q4 2025, with roughly a third of commercial towers empty despite AI leasing.</p>
+          <p style="margin-top:8px;"><a href="research/san-francisco-social-context.md" style="color:var(--green);">Read SF Context Research →</a></p>
+        </article>
+        <article class="card">
+          <span class="tag fact">DOCUMENTED FACT · CPUC / SFDPH / HSH</span>
+          <h3>Autonomous Fleet &amp; Street Crisis</h3>
+          <p>Waymo crossed <strong>1M+ monthly CA rides</strong> in 2025 (~44–49% empty P1/P2 VMT per CPUC filings). Meanwhile, SF HSH recorded <strong>8,323</strong> homeless individuals (2024 PIT) and OCME/SFDPH logged <strong>635</strong> (2024) and <strong>621</strong> (2025) overdose deaths.</p>
+          <p style="margin-top:8px;"><a href="research/san-francisco-social-context.md" style="color:var(--green);">Inspect Cited Data &amp; URLs →</a></p>
+        </article>
+        <article class="card">
+          <span class="tag fact">DOCUMENTED FACT · MBARI / STEINHART</span>
+          <h3>Hydrophone Ecology &amp; Webcams</h3>
+          <p>MBARI’s 900m-deep MARS hydrophone monitors biophony, geophony, and anthrophony; Steinhart Aquarium (212,000-gal Philippine Coral Reef) and Monterey Bay Aquarium stream 24/7 habitat cams as digital calm.</p>
+          <p style="margin-top:8px;"><a href="research/visual-and-sound-research.md" style="color:var(--green);">Read Visual &amp; Sound Research →</a></p>
+        </article>
+        <article class="card">
+          <span class="tag interp">ARTISTIC INTERPRETATION</span>
+          <h3>Artificial Ocean vs. Abandoned Street</h3>
+          <p>Water magnification (1.33× refraction) and hydrophone proximity mirror a city capable of flawless automated climate control inside glass containers while normalizing human loss steps away on wet concrete.</p>
+        </article>
+        <article class="card">
+          <span class="tag fiction">FICTIONAL STORY ELEMENT</span>
+          <h3>The Aquarium Failure &amp; Broadcast</h3>
+          <p>The Caretaker, the Collapsed Person, the oxygen pump shutdown, the 4.9M-viewer livestream surge, and the ambulance white-sheet ending are entirely fictional dramatic constructions.</p>
+        </article>
+        <article class="card" id="animal-safety">
+          <span class="tag fact">ETHICAL MANDATE</span>
+          <h3>Zero-Harm Animal Safety Plan</h3>
+          <p>No fish was ever deprived of oxygen, startled, or harmed. All imagery was generated synthetically with Google Flow; live-action protocols enforce continuous &gt;6.5 mg/L DO monitoring and aquarist veto power.</p>
+          <p style="margin-top:8px;"><a href="production/animal-safety-plan.md" style="color:var(--green);">Read Animal Safety Plan →</a></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 360 & Livestream Interactive Prototypes -->
+    <section id="prototypes">
+      <h2>360° Livestream Concept &amp; Interactive Prototypes</h2>
+      <p class="sec-lead">
+        Built in pure HTML/CSS/JavaScript and WebGL—runnable directly in your browser without external dependencies.
+      </p>
+      <div class="grid-2">
+        <div class="card green">
+          <h3>Interactive Livestream HUD Overlay</h3>
+          <p style="margin-bottom:14px;">Simulates the complete 10:00 timeline with animated viewer surges (143 → 4.94M), timed chat comments, dual red/green alerts, floating hearts, donation counter ($0 → $489,320), blackout ending, and <code>?transparent=1</code> NLE/OBS compositing mode.</p>
+          <div class="cta-row">
+            <a class="btn primary" href="livestream-overlay/">Open Interactive HUD</a>
+            <a class="btn" href="livestream-overlay/?transparent=1">Open Transparent Mode</a>
+          </div>
+        </div>
+        <div class="card green">
+          <h3>2:1 Equirectangular 360° WebGL Viewer</h3>
+          <p style="margin-bottom:14px;">Interactive drag-to-pan/tilt spherical player preloaded with a real-time procedural 2:1 aquarium sphere (including Movement IV crimson lighting &amp; Movement VII 180° horizon-inversion toggle) plus local 2:1 MP4 upload support.</p>
+          <div class="cta-row">
+            <a class="btn primary" href="viewer-prototype/">Launch 360° WebGL Player</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Production Prompts & Workflow -->
+    <section id="prompts">
+      <h2>Production Workflow &amp; Generative Prompts</h2>
+      <p class="sec-lead">All prompts and timeline structures preserved transparently for reproducibility.</p>
+      <details>
+        <summary>Google Flow Music — 10 Experimental Instrumental Prompts (M1A–M7)</summary>
+        <pre>M1A (00:00-01:30 Paradise): Strictly instrumental experimental dark underwater ambient score, no vocals, no singing, no conventional melody, no sentimental piano. Deep cold aquarium hydrophone drone, steady mechanical water-filter pump hum as hypnotic subtle pulse, soft crystalline glass refraction harmonics, gentle rising bubble textures slowly blurring into rhythmic breathing.
+
+M2 (01:30-03:00 The Other Aquarium): Submerged nocturnal San Francisco heard through thick aquarium glass: muffled electric whine of autonomous vehicles, distant wet city traffic rumble, cold fluorescent neon buzz, low bowed metal scrapes, steady mechanical aquarium filter pulse underneath.
+
+M3 (03:00-04:30 Two Warnings): Straining aquarium pump motor pitch-drifting, insistent deep sub-bass pulse, sharp subtle smartphone vibration hums and cold digital alert pings, bowed steel harmonics tightening pressure.
+
+M4A (04:30-06:30 Failure): Suffocating deep sub-bass pressure waves (35-60Hz), bowed rusted metal screeches, damaged detuned analog synthesizers, claustrophobic gasping hydrophone water-and-air textures, erratic heartbeat throb.
+
+M5A (06:30-08:00 Content): Aggressive overlapping data-center server fans, frantic rapid phone vibration buzzes and notification clicks, strained heavy breathing layered with wet hydrophone distortion, urban traffic roar, piercing aquarium oxygen alarm pulses.
+
+M6 (08:00-09:15 Rescue): Sudden violent roar of pressurized aquarium pumps restarting and massive turbulent underwater bubble surges, eerie hollow glittering synthetic glass-chime glitches mimicking fake digital celebration over a cold empty sub-bass void.
+
+M7 (09:15-10:00 The Last Ocean): Cold stark mechanical aquarium filter hum suspended in hollow dark sub-bass emptiness, faint clinical fluorescent buzz, no ocean waves, fading into cold void.</pre>
+      </details>
+      <details>
+        <summary>Google Flow — 16 Modular 16:9 Visual Prompts &amp; Post Pipeline</summary>
+        <pre>Clips 01-16 generated in Google Flow (Omni 1.2 Flash, 16:9, 720p, 8s, silent) covering:
+- 01-02: Calm silver school &amp; solitary fish lens contact in dark ocean-blue tank
+- 03-05: Refracted sidewalk pedestrians, Waymo-style autonomous robotaxis, luxury restaurant vs. cold dark sidewalk
+- 06-07: Hooded caretaker checking dual alerts &amp; urgent pursuit toward glowing teal storefront
+- 08-10: Filtration pressure gauge stoppage, emergency crimson bubble-free drift, optical glass strobe
+- 11-13: Double-exposure aquarium glass reflections (dating app/AI, luxury dinner/elder window, empty server office)
+- 14-16: Emergency valve violent bubble surge, caretaker smile vs. out-of-focus ambulance, 180° Pacific Ocean reflection</pre>
+      </details>
+    </section>
+
+    <!-- Downloadable Project Materials -->
+    <section id="materials">
+      <h2>Downloadable Production &amp; Research Materials</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Audio &amp; Subtitles</h3>
+          <ul>
+            <li><a href="assets/audio/the-last-ocean-original-theme.mp3" download style="color:var(--green);">10:00 Original Theme (MP3, 192 kbps)</a></li>
+            <li><a href="production/subtitles-en.srt" download style="color:var(--green);">English Subtitles (subtitles-en.srt)</a></li>
+            <li><a href="production/subtitles-ru.srt" download style="color:var(--green);">Russian Subtitles (subtitles-ru.srt)</a></li>
+            <li><a href="production/sound-map.md" style="color:var(--green);">Second-by-Second Sound Map</a></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Screenplay &amp; Post-Production</h3>
+          <ul>
+            <li><a href="production/screenplay.md" style="color:var(--green);">Complete 10:00 Screenplay</a></li>
+            <li><a href="production/director-treatment.md" style="color:var(--green);">Director’s Treatment</a></li>
+            <li><a href="production/shot-list.csv" download style="color:var(--green);">17-Beat Shot List (CSV)</a></li>
+            <li><a href="production/premiere-timeline.xml" download style="color:var(--green);">Premiere XML Timeline (18,000f)</a></li>
+            <li><a href="production/edit-plan.md" style="color:var(--green);">Edit &amp; Finishing Plan</a></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Research, Prompts &amp; Safety</h3>
+          <ul>
+            <li><a href="research/san-francisco-social-context.md" style="color:var(--green);">SF Social-Context Research</a></li>
+            <li><a href="research/visual-and-sound-research.md" style="color:var(--green);">Visual &amp; Sound Research</a></li>
+            <li><a href="research/livestream-spectacle-and-ethics.md" style="color:var(--green);">Livestream Spectacle &amp; Ethics</a></li>
+            <li><a href="production/animal-safety-plan.md" style="color:var(--green);">Animal Safety Plan</a></li>
+            <li><a href="production/production-plan.md" style="color:var(--green);">Production Plan &amp; Assumptions</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Credits -->
+    <section id="credits" style="border-bottom:none;">
+      <h2>Credits &amp; Attribution</h2>
+      <div class="card" style="max-width:760px;">
+        <p style="font-size:13px;text-transform:uppercase;letter-spacing:0.12em;color:var(--green);font-weight:700;margin-bottom:10px;">Created by</p>
+        <p style="font-size:20px;font-weight:700;color:#fff;line-height:1.6;">
+          Igor Alexandrov<br />
+          Konstantin Kondintsev, also known as Kostya “Krispikroll”<br />
+          Zhan Petrov
+        </p>
+        <p style="margin-top:18px;color:#cfe3f7;">
+          Music created with Google Flow Music under the creative direction of the filmmakers.<br />
+          Visual development created with Google Flow.
+        </p>
+        <div class="cta-row" style="margin-top:20px;">
+          <a class="btn" href="https://github.com/zhanpetrov/the-last-ocean-in-san-francisco" target="_blank" rel="noopener">GitHub Repository ↗</a>
+          <a class="btn" href="https://docs.google.com/document/d/1_ou2lM_AtMayW8TNCy0Toe_EEIJUwJVj/edit" target="_blank" rel="noopener">Source Master Prompt ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    THE LAST OCEAN IN SAN FRANCISCO &middot; <a href="production/animal-safety-plan.md">Zero Animal Harm Verified</a> &middot; <a href="production/build-log.md">Build Log</a>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Gallery Preview">
+    <button id="lb-close" class="lightbox-close" type="button">Close ✕</button>
+    <img id="lb-img" src="" alt="" />
+    <div id="lb-cap" style="color:#cfe3f7;font-size:14px;"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

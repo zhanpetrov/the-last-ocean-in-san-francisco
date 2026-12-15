@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>360° Equirectangular Viewer — THE LAST OCEAN IN SAN FRANCISCO</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: #02050a; color: #e9f1fb;
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+    }
+    #glcanvas { width: 100vw; height: 100vh; display: block; cursor: grab; touch-action: none; }
+    #glcanvas:active { cursor: grabbing; }
+    .hud {
+      position: fixed; top: 18px; left: 18px; right: 18px;
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+      pointer-events: none; flex-wrap: wrap;
+    }
+    .panel {
+      pointer-events: auto;
+      background: rgba(4, 12, 22, 0.78); backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 10px;
+      padding: 12px 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    .badge {
+      background: rgba(0, 255, 136, 0.14); color: #00ff88;
+      border: 1px solid rgba(0, 255, 136, 0.4); font-size: 11px; font-weight: 800;
+      padding: 4px 8px; border-radius: 5px; letter-spacing: 0.08em;
+    }
+    .coords {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px; color: #9ec5e6; font-variant-numeric: tabular-nums;
+    }
+    .controls {
+      position: fixed; bottom: 18px; left: 18px; right: 18px;
+      display: flex; justify-content: center;
+      pointer-events: none;
+    }
+    button, .file-label, .back-link {
+      background: #0b1f34; color: #eef5fc;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 8px 14px; border-radius: 7px; font-size: 12px; font-weight: 700;
+      cursor: pointer; text-decoration: none;
+    }
+    button:hover, .file-label:hover, .back-link:hover { border-color: #00ff88; color: #00ff88; }
+    button.active { background: #2c0b12; border-color: #ff2a3b; color: #ff8e97; }
+    input[type="file"] { display: none; }
+  </style>
+</head>
+<body>
+  <canvas id="glcanvas"></canvas>
+
+  <div class="hud">
+    <div class="panel">
+      <span class="badge">2:1 EQUIRECTANGULAR 360° PROTOTYPE</span>
+      <span id="source-label" style="font-size:13px;font-weight:700;">Procedural Aquarium Test Sphere</span>
+      <span id="coords" class="coords">YAW 0.0° · PITCH 0.0° · ROLL 0.0° · FOV 78°</span>
+    </div>
+    <div class="panel">
+      <a class="back-link" href="../">← Film Hub</a>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="panel">
+      <button id="btn-roll" type="button">Toggle 180° Horizon Roll (09:15)</button>
+      <button id="btn-alarm" type="button">Toggle Crimson Failure Grade</button>
+      <button id="btn-reset" type="button">Reset Camera</button>
+      <label class="file-label">
+        Load 2:1 MP4 Video
+        <input id="video-input" type="file" accept="video/*" />
+      </label>
+    </div>
+  </div>
+
+  <script src="viewer.js"></script>
+</body>
+</html>
