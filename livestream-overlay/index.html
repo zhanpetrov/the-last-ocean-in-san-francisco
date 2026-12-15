@@ -4,10 +4,15 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>THE LAST OCEAN IN SAN FRANCISCO — Livestream HUD Overlay</title>
-  <link rel="stylesheet" href="overlay.css" />
+  <link rel="stylesheet" href="overlay.css?v=2" />
 </head>
 <body>
   <div id="hud-root" class="hud-root">
+    <!-- Synchronized YouTube 1080p Video Layer -->
+    <div id="video-bg" class="video-bg" aria-hidden="true">
+      <div id="yt-bg-player"></div>
+    </div>
+
     <!-- Top Bar: LIVE, Viewers, Donations -->
     <header class="hud-top">
       <div class="live-cluster">
@@ -39,9 +44,15 @@
       <div class="blackout-counter">LIVE VIEWERS: <span id="blackout-viewers">4,892,104</span></div>
     </div>
 
+    <!-- Start Video + Audio Prompt -->
+    <div id="start-overlay" class="start-overlay">
+      <button id="btn-start-stream" class="start-btn" type="button">▶ Watch Livestream with Sound (10:00)</button>
+    </div>
+
     <!-- Interactive Control Bar (hidden automatically in ?transparent=1) -->
     <footer id="controls" class="controls">
-      <button id="btn-play" type="button">Pause</button>
+      <button id="btn-play" type="button">Play</button>
+      <button id="btn-mute" type="button">Mute</button>
       <input id="scrubber" type="range" min="0" max="600" step="0.5" value="0" aria-label="Timeline Scrubber" />
       <div class="preset-jumps">
         <button data-t="42" type="button">00:42 Paradise</button>
@@ -51,9 +62,10 @@
         <button data-t="504" type="button">08:24 Rescue</button>
         <button data-t="587" type="button">09:47 Blackout</button>
       </div>
+      <a class="back-link" href="https://youtu.be/m6YeX2LkaK4" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
       <a class="back-link" href="../">← Film Hub</a>
     </footer>
   </div>
-  <script src="overlay.js"></script>
+  <script src="overlay.js?v=2"></script>
 </body>
 </html>

@@ -15,6 +15,37 @@ html, body {
 body.transparent-mode {
   background: transparent !important;
 }
+body.transparent-mode .video-bg,
+body.transparent-mode .start-overlay {
+  display: none !important;
+}
+.video-bg {
+  position: fixed; inset: 0; z-index: 1;
+  background: #000 url("../assets/gallery/still_01.jpg") center / contain no-repeat;
+  pointer-events: none; overflow: hidden;
+}
+.video-bg iframe {
+  width: 100%; height: 100%; border: 0; display: block;
+}
+.start-overlay {
+  position: fixed; inset: 0 0 54px 0; z-index: 35;
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px;
+  background: rgba(2, 6, 12, 0.42); backdrop-filter: blur(2px);
+}
+.start-overlay.hidden { display: none; }
+.start-btn {
+  padding: 14px 24px; border-radius: 10px;
+  font-size: 15px; font-weight: 700; letter-spacing: 0.02em;
+  color: #fff; background: rgba(4, 18, 28, 0.92);
+  border: 1px solid var(--green);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.65);
+  cursor: pointer; transition: transform 0.14s, background 0.14s;
+}
+.start-btn:hover {
+  transform: translateY(-1px);
+  background: rgba(8, 30, 44, 0.98);
+}
 .hud-root {
   position: relative; width: 100vw; height: 100vh;
   display: flex; flex-direction: column; justify-content: space-between;
@@ -122,3 +153,14 @@ body.transparent-mode .controls { display: none; }
 .controls button:hover, .back-link:hover { border-color: var(--green); color: var(--green); }
 #scrubber { flex: 1; min-width: 160px; accent-color: var(--green); }
 .preset-jumps { display: flex; gap: 6px; flex-wrap: wrap; }
+
+@media (max-width: 720px) {
+  .hud-root { padding: 14px 14px 132px 14px; }
+  .alert-stack { top: auto; left: 14px; right: 14px; bottom: 290px; max-width: none; }
+  .chat-dock { right: 14px; left: 14px; bottom: 132px; width: auto; max-width: none; }
+  .chat-feed { min-height: 88px; max-height: 132px; }
+  .controls { padding: 10px 12px; gap: 8px; }
+  .preset-jumps { width: 100%; }
+  .preset-jumps button { padding: 5px 8px; font-size: 11px; }
+  .start-overlay { inset: 0 0 120px 0; }
+}
