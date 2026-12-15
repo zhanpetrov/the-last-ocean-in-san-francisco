@@ -4,8 +4,7 @@ if (isTransparent) {
   document.body.classList.add("transparent-mode");
 }
 
-const YT_VIDEO_ID = "m6YeX2LkaK4";
-
+const bgVideo = document.getElementById("bg-video");
 const viewerEl = document.getElementById("viewer-count");
 const donationEl = document.getElementById("donation-total");
 const adTotalEl = document.getElementById("ad-total");
@@ -23,7 +22,7 @@ const blackoutViewers = document.getElementById("blackout-viewers");
 const blackoutDonations = document.getElementById("blackout-donations");
 const blackoutAds = document.getElementById("blackout-ads");
 
-// Build a 1,200+ unique comment pool (strictly zero banned flags)
+// 1,260+ unique comment pool (strictly zero banned flags)
 const HANDLES = [
   "@sea_glass", "@mission_night", "@marina_fog", "@bay_watcher", "@k_chen_sf", "@algo_pulse",
   "@neon_transit", "@soma_worker", "@viral_feed", "@clip_archive", "@hero_alerts", "@ocean_fan99",
@@ -97,7 +96,7 @@ const CITIES = [
   "Mission", "SoMa", "Marina", "North Beach", "Oakland", "Tokyo", "Berlin", "NYC", "Seoul", "Paris", "Toronto", "Seattle"
 ];
 
-function buildUniqueCommentBank(targetSize = 1200) {
+function buildUniqueCommentBank(targetSize = 1260) {
   const seen = new Set();
   const add = (phase, text) => {
     const clean = text.replace(/\s+/g, " ").trim();
@@ -138,77 +137,52 @@ const COMMENT_BANK = buildUniqueCommentBank(1260);
 const BANK_CURSOR = { calm: 0, alert: 0, surge: 0 };
 
 let simTime = Number(params.get("t")) || 0;
-let playing = true;
 let lastTick = performance.now();
+let lastUiWrite = 0;
+let lastChatFlush = 0;
+let lastClockSec = -1;
+let lastMovement = "";
+let lastAlertState = "";
+let lastBlackout = null;
+let lastSponsorIdx = -1;
 
-// Fast-rolling continuous accumulators (digits always advance visibly, proportional to viewers)
 let liveViewers = 143;
 let liveDonations = 0;
 let liveAdRevenue = 0;
 let liveAdImpressions = 0;
 let chatCarry = 0;
 let heartCarry = 0;
-let lastSponsorIdx = -1;
 
-let ytPlayer = null;
-let ytReady = false;
-
-function initYouTubeAutoplay() {
-  if (isTransparent) return;
-  const setupPlayer = () => {
-    if (!window.YT || !window.YT.Player || ytPlayer) return;
-    ytPlayer = new window.YT.Player("yt-bg-player", {
-      videoId: YT_VIDEO_ID,
-      playerVars: {
-        autoplay: 1,
-        mute: 1,
-        loop: 1,
-        playlist: YT_VIDEO_ID,
-        controls: 0,
-        rel: 0,
-        modestbranding: 1,
-        playsinline: 1,
-        iv_load_policy: 3,
-        disablekb: 1,
-        fs: 0,
-        enablejsapi: 1,
-        origin: window.location.origin,
-      },
-      events: {
-        onReady: () => {
-          ytReady = true;
-          if (simTime > 0) ytPlayer.seekTo(simTime, true);
-          ytPlayer.mute();
-          ytPlayer.playVideo();
-        },
-        onStateChange: (e) => {
-          if (e.data === window.YT.PlayerState.ENDED) {
-            simTime = 0;
-            ytPlayer.seekTo(0, true);
-            ytPlayer.playVideo();
-          }
-        },
-      },
-    });
-  };
-
-  if (window.YT && window.YT.Player) {
-    setupPlayer();
-  } else {
-    window.onYouTubeIframeAPIReady = setupPlayer;
-    const tag = document.createElement("script");
-    tag.src = "https://www.youtube.com/iframe_api";
-    document.head.appendChild(tag);
+function initNativeVideo() {
+  if (!bgVideo) return;
+  if (isTransparent) {
+    try {
+      bgVideo.pause();
+    } catch (e) {}
+    return;
   }
 
-  // Silently enable audio on first user tap/keypress anywhere — zero buttons needed
-  const unlockAudio = () => {
-    if (ytReady && ytPlayer) {
+  const seekAndPlay = () => {
+    if (simTime > 0 && Math.abs(bgVideo.currentTime - simTime) > 1.0) {
       try {
-        ytPlayer.unMute();
-        ytPlayer.playVideo();
+        bgVideo.currentTime = simTime;
       } catch (e) {}
     }
+    bgVideo.play().catch(() => {});
+  };
+
+  if (bgVideo.readyState >= 1) {
+    seekAndPlay();
+  } else {
+    bgVideo.addEventListener("loadedmetadata", seekAndPlay, { once: true });
+  }
+
+  // Silently unmute audio on first tap/click/keypress anywhere (no UI buttons)
+  const unlockAudio = () => {
+    try {
+      bgVideo.muted = false;
+      bgVideo.play().catch(() => {});
+    } catch (e) {}
   };
   window.addEventListener("pointerdown", unlockAudio, { once: true });
   window.addEventListener("keydown", unlockAudio, { once: true });
@@ -248,7 +222,6 @@ function phaseKey(t) {
 }
 
 function chatCommentsPerMinute(t, viewers) {
-  // Scales dynamically with viewers: starts lively (~320/min) and exceeds 1,000/min (~1,080–1,480/min) as viewers surge
   const timeBoost = Math.min(1, t / 180);
   const viewerFactor = Math.min(1, Math.log10(Math.max(100, viewers)) / 6.7);
   return Math.round(300 + timeBoost * 420 + viewerFactor * 760);
@@ -273,41 +246,48 @@ function emitChatBatch(count, t, viewers) {
     const msgText = pool[cursor];
     const isSuperChat = viewers > 10000 && Math.random() < (t > 320 ? 0.14 : 0.06);
     const div = document.createElement("div");
+    const uSpan = document.createElement("span");
+    uSpan.className = "chat-user";
+    uSpan.textContent = handle;
+
     if (isSuperChat) {
       const amounts = [5, 10, 20, 50, 100, 250, 500];
       const amt = amounts[Math.floor(Math.random() * (t > 350 ? amounts.length : 4))];
       liveDonations += amt;
       div.className = "chat-msg superchat";
-      div.innerHTML = `<span class="chat-amt">$${amt}</span><span class="chat-user">${handle}</span>${msgText}`;
+      const aSpan = document.createElement("span");
+      aSpan.className = "chat-amt";
+      aSpan.textContent = `$${amt}`;
+      div.append(aSpan, uSpan, document.createTextNode(msgText));
     } else {
       const isHype = t > 180 && (msgText.includes("!") || Math.random() < 0.4);
-      div.className = `chat-msg${isHype ? " hype" : ""}`;
-      div.innerHTML = `<span class="chat-user">${handle}</span>${msgText}`;
+      div.className = isHype ? "chat-msg hype" : "chat-msg";
+      div.append(uSpan, document.createTextNode(msgText));
     }
     frag.appendChild(div);
   }
   chatFeed.appendChild(frag);
-  while (chatFeed.children.length > 26) {
+  while (chatFeed.children.length > 20) {
     chatFeed.removeChild(chatFeed.firstChild);
   }
-  chatFeed.scrollTop = chatFeed.scrollHeight;
 }
 
 function emitHearts(count, t) {
+  if (heartsLayer.children.length >= 8) return;
   const glyphs = t >= 480 ? ["❤️", "🔥", "👏", "💎"] : t >= 180 ? ["❤️", "😱", "🔥", "💸"] : ["🫧", "🌊", "✨", "💙"];
-  for (let i = 0; i < count; i++) {
+  const room = Math.min(count, 8 - heartsLayer.children.length);
+  for (let i = 0; i < room; i++) {
     const el = document.createElement("div");
     el.className = "float-react";
     el.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
-    el.style.right = `${28 + Math.random() * 160}px`;
+    el.style.right = `${28 + Math.random() * 140}px`;
     heartsLayer.appendChild(el);
     setTimeout(() => el.remove(), 2100);
   }
 }
 
-function updateMetrics(dt, t) {
+function stepCounters(dt, t) {
   const targetV = targetViewersAt(t);
-  // Blend quickly plus micro-spin every frame proportional to current crowd
   const rateFactor = 0.08 + Math.min(1, targetV / 2000000) * 0.45;
   const microChurn = Math.max(1, Math.round(targetV * 0.00045 * (0.4 + Math.random())));
   liveViewers += (targetV - liveViewers) * Math.min(1, dt * 3.5) + microChurn * rateFactor * dt * 15;
@@ -317,9 +297,8 @@ function updateMetrics(dt, t) {
   if (liveDonations < targetD) {
     liveDonations += (targetD - liveDonations) * Math.min(1, dt * 2.5);
   }
-  liveDonations += Math.max(0.2, (liveViewers / 45000)) * dt * 12;
+  liveDonations += Math.max(0.2, liveViewers / 45000) * dt * 12;
 
-  // Continuous Ad Impressions & Ad Revenue proportional to live watching count
   const impPerSec = Math.max(18, liveViewers * 0.095);
   liveAdImpressions += impPerSec * dt;
   const sponsorIdx = Math.floor(t / 10) % AD_SPONSORS.length;
@@ -327,31 +306,35 @@ function updateMetrics(dt, t) {
   const dynamicCpm = sponsor.baseCpm * (1 + Math.min(2.2, liveViewers / 2500000));
   liveAdRevenue += (impPerSec / 1000) * dynamicCpm * dt;
 
-  if (sponsorIdx !== lastSponsorIdx && adCopyEl) {
-    lastSponsorIdx = sponsorIdx;
-    adCopyEl.textContent = sponsor.copy;
-  }
-  if (adCpmEl) {
-    adCpmEl.textContent = `CPM $${dynamicCpm.toFixed(2)}`;
-  }
-
   const cpmRate = chatCommentsPerMinute(t, liveViewers);
   chatCarry += (cpmRate / 60) * dt;
-  const toEmit = Math.floor(chatCarry);
-  if (toEmit > 0) {
-    chatCarry -= toEmit;
-    emitChatBatch(Math.min(toEmit, 6), t, liveViewers);
-  }
 
   const heartsPerSec = 0.8 + Math.min(6, liveViewers / 750000);
   heartCarry += heartsPerSec * dt;
-  const hEmit = Math.floor(heartCarry);
-  if (hEmit > 0) {
-    heartCarry -= hEmit;
-    if (t < 586) emitHearts(Math.min(hEmit, 2), t);
+
+  return { sponsorIdx, sponsor, dynamicCpm, cpmRate };
+}
+
+function renderThrottled(now, t, state) {
+  // Batch chat updates every ~100ms (still hits 1,400+/min smoothly with 1-3 items/batch)
+  if (now - lastChatFlush >= 95) {
+    lastChatFlush = now;
+    const toEmit = Math.floor(chatCarry);
+    if (toEmit > 0) {
+      chatCarry -= toEmit;
+      emitChatBatch(Math.min(toEmit, 6), t, liveViewers);
+    }
+    const hEmit = Math.floor(heartCarry);
+    if (hEmit > 0) {
+      heartCarry -= hEmit;
+      if (t < 586) emitHearts(Math.min(hEmit, 2), t);
+    }
   }
 
-  // Render digits
+  // Throttle numeric DOM writes to ~15 Hz to keep GPU video playback fluid
+  if (now - lastUiWrite < 66) return;
+  lastUiWrite = now;
+
   const vDisp = Math.round(liveViewers).toLocaleString("en-US");
   const dDisp = `$${Math.round(liveDonations).toLocaleString("en-US")}`;
   const aDisp = `$${Math.round(liveAdRevenue).toLocaleString("en-US")}`;
@@ -361,23 +344,49 @@ function updateMetrics(dt, t) {
   donationEl.textContent = dDisp;
   if (adTotalEl) adTotalEl.textContent = aDisp;
   if (adViewsEl) adViewsEl.textContent = avDisp;
-  clockEl.textContent = `${fmtTime(t)} / 10:00`;
-  movEl.textContent = movementName(t);
-  if (chatRateEl) chatRateEl.textContent = `${cpmRate.toLocaleString("en-US")}/min`;
+  if (chatRateEl) chatRateEl.textContent = `${state.cpmRate.toLocaleString("en-US")}/min`;
+  if (adCpmEl) adCpmEl.textContent = `CPM $${state.dynamicCpm.toFixed(2)}`;
 
-  if (blackoutViewers) blackoutViewers.textContent = vDisp;
-  if (blackoutDonations) blackoutDonations.textContent = dDisp;
-  if (blackoutAds) blackoutAds.textContent = aDisp;
+  if (state.sponsorIdx !== lastSponsorIdx && adCopyEl) {
+    lastSponsorIdx = state.sponsorIdx;
+    adCopyEl.textContent = state.sponsor.copy;
+  }
 
-  let alertsHtml = "";
-  if (t >= 185 && t < 480) {
-    alertsHtml += `<div class="alert-card">AQUARIUM ALERT: Oxygen level critical.</div>`;
+  const sec = Math.max(0, Math.floor(t));
+  if (sec !== lastClockSec) {
+    lastClockSec = sec;
+    clockEl.textContent = `${fmtTime(sec)} / 10:00`;
   }
-  if (t >= 185 && t < 245) {
-    alertsHtml += `<div class="alert-card stream">STREAM UPDATE: 1,000,000 viewers.</div>`;
+
+  const mov = movementName(t);
+  if (mov !== lastMovement) {
+    lastMovement = mov;
+    movEl.textContent = mov;
   }
-  alertStack.innerHTML = alertsHtml;
-  blackout.classList.toggle("hidden", t < 586);
+
+  const alertKey = (t >= 185 && t < 480 ? "O" : "") + (t >= 185 && t < 245 ? "S" : "");
+  if (alertKey !== lastAlertState) {
+    lastAlertState = alertKey;
+    let html = "";
+    if (alertKey.includes("O")) {
+      html += `<div class="alert-card">AQUARIUM ALERT: Oxygen level critical.</div>`;
+    }
+    if (alertKey.includes("S")) {
+      html += `<div class="alert-card stream">STREAM UPDATE: 1,000,000 viewers.</div>`;
+    }
+    alertStack.innerHTML = html;
+  }
+
+  const hideBlackout = t < 586;
+  if (hideBlackout !== lastBlackout) {
+    lastBlackout = hideBlackout;
+    blackout.classList.toggle("hidden", hideBlackout);
+  }
+  if (!hideBlackout) {
+    if (blackoutViewers) blackoutViewers.textContent = vDisp;
+    if (blackoutDonations) blackoutDonations.textContent = dDisp;
+    if (blackoutAds) blackoutAds.textContent = aDisp;
+  }
 }
 
 // Pre-seed 8 initial messages immediately so chat looks alive on frame 1
@@ -391,26 +400,17 @@ function loop(now) {
   const dt = Math.min(0.1, Math.max(0.001, (now - lastTick) / 1000));
   lastTick = now;
 
-  const ytPlaying =
-    ytReady &&
-    ytPlayer &&
-    window.YT &&
-    typeof ytPlayer.getPlayerState === "function" &&
-    ytPlayer.getPlayerState() === window.YT.PlayerState.PLAYING;
-
-  if (ytPlaying) {
-    const ytT = ytPlayer.getCurrentTime();
-    if (Number.isFinite(ytT)) simTime = ytT;
-  } else if (playing) {
+  if (!isTransparent && bgVideo && !bgVideo.paused && bgVideo.readyState >= 2) {
+    simTime = bgVideo.currentTime || 0;
+  } else {
     simTime += dt;
-    if (simTime > 600) {
-      simTime = 0;
-    }
+    if (simTime > 600) simTime = 0;
   }
 
-  updateMetrics(dt, simTime);
+  const state = stepCounters(dt, simTime);
+  renderThrottled(now, simTime, state);
   requestAnimationFrame(loop);
 }
 
-initYouTubeAutoplay();
+initNativeVideo();
 requestAnimationFrame(loop);

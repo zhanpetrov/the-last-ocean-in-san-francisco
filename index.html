@@ -6,13 +6,13 @@
   <title>THE LAST OCEAN IN SAN FRANCISCO</title>
   <meta name="description" content="We learned how to preserve an artificial ocean, but not how to preserve our own society." />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23020a12'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23ff2a3b'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="livestream-overlay/overlay.css?v=4" />
+  <link rel="stylesheet" href="livestream-overlay/overlay.css?v=5" />
 </head>
 <body>
   <div id="hud-root" class="hud-root">
-    <!-- Fullscreen Autoplaying YouTube 1080p Layer -->
+    <!-- Fullscreen Fast-Start HTML5 Video Layer -->
     <div id="video-bg" class="video-bg" aria-hidden="true">
-      <div id="yt-bg-player"></div>
+      <video id="bg-video" src="assets/video/stream_720p.mp4" poster="assets/gallery/still_01.jpg" autoplay muted loop playsinline preload="auto"></video>
     </div>
 
     <!-- Top Broadcast Metrics + Alerts -->
@@ -62,6 +62,6 @@
       </div>
     </div>
   </div>
-  <script src="livestream-overlay/overlay.js?v=4"></script>
+  <script src="livestream-overlay/overlay.js?v=5"></script>
 </body>
 </html>
