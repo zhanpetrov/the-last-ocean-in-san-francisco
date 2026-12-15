@@ -8,4 +8,5 @@ qa_frames/
 overlays/*.html
 overlays/*.png
 .DS_Store
+._*
 __pycache__/
