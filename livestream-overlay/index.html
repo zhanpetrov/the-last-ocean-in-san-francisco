@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>THE LAST OCEAN IN SAN FRANCISCO — Livestream HUD Overlay</title>
-  <link rel="stylesheet" href="overlay.css?v=2" />
+  <title>THE LAST OCEAN IN SAN FRANCISCO — Live Stream</title>
+  <link rel="stylesheet" href="overlay.css?v=3" />
 </head>
 <body>
   <div id="hud-root" class="hud-root">
-    <!-- Synchronized YouTube 1080p Video Layer -->
+    <!-- Fullscreen Autoplaying YouTube 1080p Layer -->
     <div id="video-bg" class="video-bg" aria-hidden="true">
       <div id="yt-bg-player"></div>
     </div>
 
-    <!-- Top Bar: LIVE, Viewers, Donations -->
+    <!-- Top Broadcast Metrics: LIVE, Viewers, Donations, Ads, Clock -->
     <header class="hud-top">
       <div class="live-cluster">
         <span class="live-pill"><span class="live-dot"></span>LIVE</span>
@@ -22,6 +22,7 @@
       </div>
       <div class="metric-cluster">
         <span class="donation-pill">Donations: <strong id="donation-total">$0</strong></span>
+        <span class="ad-pill">Ads: <strong id="ad-total">$0</strong> · <span id="ad-views">0</span> views</span>
         <span id="clock-readout" class="clock-pill">00:00 / 10:00</span>
       </div>
     </header>
@@ -29,43 +30,35 @@
     <!-- Dual Warning Alert Banner -->
     <div id="alert-stack" class="alert-stack" aria-live="polite"></div>
 
+    <!-- Rotating Live Sponsored Ad Strip (no buttons) -->
+    <aside id="ad-banner" class="ad-banner" aria-live="off">
+      <span class="ad-tag">AD · SPONSORED</span>
+      <span id="ad-copy" class="ad-copy">AQUACLOUD EDGE — 99.999% uptime for autonomous marine habitats</span>
+      <span id="ad-cpm" class="ad-cpm">CPM $14.80</span>
+    </aside>
+
     <!-- Floating Reactions Layer -->
     <div id="hearts-layer" class="hearts-layer" aria-hidden="true"></div>
 
-    <!-- Bottom Right Comments Feed -->
+    <!-- High-Velocity Live Chat Dock -->
     <aside class="chat-dock">
-      <div class="chat-header">LIVE CHAT · <span id="movement-label">I. PARADISE</span></div>
+      <div class="chat-header">
+        <span>LIVE CHAT · <span id="movement-label">I. PARADISE</span></span>
+        <span id="chat-rate" class="chat-rate">300/min</span>
+      </div>
       <div id="chat-feed" class="chat-feed"></div>
     </aside>
 
     <!-- Final Blackout Title Overlay (09:46 - 10:00) -->
     <div id="blackout-screen" class="blackout-screen hidden">
       <div class="blackout-title">THE LAST OCEAN IN SAN FRANCISCO IS STILL ONLINE.</div>
-      <div class="blackout-counter">LIVE VIEWERS: <span id="blackout-viewers">4,892,104</span></div>
-    </div>
-
-    <!-- Start Video + Audio Prompt -->
-    <div id="start-overlay" class="start-overlay">
-      <button id="btn-start-stream" class="start-btn" type="button">▶ Watch Livestream with Sound (10:00)</button>
-    </div>
-
-    <!-- Interactive Control Bar (hidden automatically in ?transparent=1) -->
-    <footer id="controls" class="controls">
-      <button id="btn-play" type="button">Play</button>
-      <button id="btn-mute" type="button">Mute</button>
-      <input id="scrubber" type="range" min="0" max="600" step="0.5" value="0" aria-label="Timeline Scrubber" />
-      <div class="preset-jumps">
-        <button data-t="42" type="button">00:42 Paradise</button>
-        <button data-t="186" type="button">03:06 Warnings</button>
-        <button data-t="336" type="button">05:36 Failure</button>
-        <button data-t="430" type="button">07:10 Content</button>
-        <button data-t="504" type="button">08:24 Rescue</button>
-        <button data-t="587" type="button">09:47 Blackout</button>
+      <div class="blackout-counter">
+        LIVE VIEWERS: <span id="blackout-viewers">4,892,104</span> ·
+        DONATIONS: <span id="blackout-donations">$489,320</span> ·
+        AD REV: <span id="blackout-ads">$182,410</span>
       </div>
-      <a class="back-link" href="https://youtu.be/m6YeX2LkaK4" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
-      <a class="back-link" href="../">← Film Hub</a>
-    </footer>
+    </div>
   </div>
-  <script src="overlay.js?v=2"></script>
+  <script src="overlay.js?v=3"></script>
 </body>
 </html>
